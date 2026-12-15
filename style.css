@@ -1,0 +1,198 @@
+/* =========================================================
+   SHARED STYLES: used by index.html AND shop.html
+   Header, navigation menu, dropdown, hero and footer live here.
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif
+}
+body{
+    min-height: 150vh;
+    font-family: sans-serif;
+}
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+        transform: perspective(800px) rotateX(25deg) rotateY(-20deg);
+        color: orange;
+    }
+    to {
+        opacity: 1;
+        transform: perspective(800px) rotateX(-10deg) rotateY(25deg) translateZ(50px);
+        color: rgb(12, 12, 192);
+    }
+}
+
+/* ---------- Header (same banner image on every page) ---------- */
+header {
+    position: relative; /* so .title and .button position against the header */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                      url("./images/bhautik-patel-NVprB2Xt1bA-unsplash.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 50;
+}
+
+/* Home page only: the full-screen hero */
+header.hero {
+    height: 100vh;
+    min-height: 100px;
+}
+
+/* Logo left, menu right, using flexbox instead of floats */
+.main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 62px;
+    width: auto;
+    display: block;
+}
+
+/* Main menu only (no longer leaks into the dropdown) */
+.menu {
+    list-style-type: none;
+    font-size: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.menu > li {
+    position: relative;
+    display: inline-block;
+}
+
+.menu li a {
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    padding: 5px 20px;
+    border: 1px solid transparent;
+    transition: 0.5s ease;
+}
+
+.menu li a:hover,
+.menu li.active a {
+    background-color: #fff;
+    color: #000;
+}
+
+/* Dropdown */
+.sub-menu {
+    display: none;
+    position: absolute;
+    top: 100%;          /* directly under the link, no gap */
+    left: 0;
+    min-width: 140px;
+    background-color: rgba(0, 0, 0, 0.85); /* readable on pages without a dark hero */
+    z-index: 10;
+}
+
+.has-sub:hover .sub-menu {
+    display: block;
+}
+
+.sub-menu ul {
+    list-style-type: none;
+    margin: 6px;
+    font-size: 18px;
+}
+
+.sub-menu ul li {
+    display: block;
+    padding: 5px;
+    border-bottom: 1px solid #fff;
+    white-space: nowrap;
+}
+
+.sub-menu ul li:last-child {
+    border-bottom: none;
+}
+
+.sub-menu ul li a {
+    display: block;
+    padding: 5px 10px;
+}
+
+/* ---------- Hero text (home page) ---------- */
+.title {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.title h1 {
+    color: #fff;
+    font-size: 70px;
+    animation: fadein 5s ease ;
+}
+
+.button {
+    position: absolute;
+    top: 57%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+.btn {
+    border: 1px solid #fff;
+    padding: 5px 20px;
+    color: #fff;
+    transition: 0.5s ease;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* Basic mobile support */
+@media (max-width: 800px) {
+    .main {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .menu {
+        font-size: 16px;
+        justify-content: center;
+    }
+    .title h1 {
+        font-size: 36px;
+    }
+    .button {
+        top: 65%;
+    }
+}
+
+main section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 20px;
+}
+
+footer {
+    background-color: rgb(0, 45, 117);
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+}

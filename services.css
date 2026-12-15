@@ -1,0 +1,204 @@
+/* =========================================================
+   TEAM PAGE STYLES. Load AFTER style.css (like shop.css).
+   The header, menu and footer come from style.css.
+   ========================================================= */
+
+:root{
+    --team-accent: #e35f26;        /* same orange as the shop page */
+    --team-accent-dark: #c94d1a;
+    --swiper-theme-color: var(--team-accent);   /* arrows */
+    --swiper-navigation-sides-offset: 8px;
+}
+
+/* style.css gives body min-height:150vh, so let content decide instead
+   and keep the footer at the bottom on short pages */
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main{
+    flex: 1;
+}
+
+/* Keep the shared header visible while scrolling (same as shop page) */
+header{
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+/* ---------- Page heading (matches the shop page title) ---------- */
+main section.team{
+    padding: 40px 9% 60px;
+    max-width: none;
+}
+.section-title{
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+.section-sub{
+    text-align: center;
+    color: #555;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* ---------- Slider layout ---------- */
+.team-slider{
+    position: relative;
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 55px;               /* room for the arrows */
+}
+.team-slider .swiper{
+    width: 100%;
+    padding: 10px 5px 45px;        /* room for shadows and pagination dots */
+}
+
+/* Poppins only inside the cards, so the header and footer keep the site font */
+.team .card,
+.team .card span,
+.team .card button{
+    font-family: "Poppins", sans-serif;
+}
+
+/* ---------- Card ---------- */
+.card{
+    position: relative;
+    background: #fff;
+    border-radius: 20px;
+    margin: 20px 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+.card::before{
+    content: "";
+    position: absolute;
+    height: 40%;
+    width: 100%;
+    background: var(--team-accent);
+    border-radius: 20px 20px 0 0;
+}
+.card .card-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    position: relative;
+    z-index: 5;
+}
+
+/* ---------- Profile image ---------- */
+.card .image{
+    height: 140px;
+    width: 140px;
+    border-radius: 50%;
+    padding: 3px;
+    background: var(--team-accent);
+}
+.card .image img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #fff;
+}
+
+/* ---------- Social icons ---------- */
+.card .media-icons{
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.card .media-icons i{
+    color: #fff;
+    opacity: 0.7;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.card .media-icons i:hover{
+    opacity: 1;
+}
+
+/* ---------- Name & profession ---------- */
+.card .name-profession{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+.name-profession .name{
+    font-weight: 500;
+    font-size: 20px;
+}
+.name-profession .profession{
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* ---------- Rating ---------- */
+.card .rating{
+    display: flex;
+    align-items: center;
+    margin-top: 18px;
+}
+.card .rating i{
+    font-size: 18px;
+    margin: 0 2px;
+    color: var(--team-accent);
+}
+
+/* ---------- Buttons ----------
+   Renamed from .button to .card-buttons because style.css already uses
+   .button for the home page hero (absolute positioning). */
+.card .card-buttons{
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+.card .card-buttons button{
+    background: var(--team-accent);
+    outline: none;
+    border: none;
+    color: #fff;
+    padding: 8px 22px;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.card .card-buttons button:hover{
+    background: var(--team-accent-dark);
+}
+
+/* ---------- Swiper controls ---------- */
+.swiper-pagination-bullet{
+    height: 7px;
+    width: 26px;
+    border-radius: 25px;
+}
+.swiper-pagination-bullet-active{
+    background: var(--team-accent);
+}
+.swiper-button-next,
+.swiper-button-prev{
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+.swiper-button-next:hover,
+.swiper-button-prev:hover{
+    opacity: 1;
+}
+
+/* ---------- Mobile ---------- */
+@media screen and (max-width: 768px){
+    main section.team{ padding: 30px 5% 50px; }
+    .section-title{ font-size: 28px; }
+    .team-slider{ padding: 0 40px; }
+}

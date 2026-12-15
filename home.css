@@ -1,0 +1,299 @@
+/* =========================================================
+   HOME-ONLY STYLES.
+   Load order: style.css -> site.css -> home.css
+   Colors come from the variables in site.css (same as shop.html).
+   ========================================================= */
+
+html{
+    scroll-behavior: smooth;
+}
+
+/* style.css gives body min-height:150vh; let the content decide instead
+   and keep the footer at the bottom on short pages */
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+}
+main{
+    flex: 1;
+}
+
+/* Sticky header, same as the shop page */
+header{
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+/* Anchor links should not hide under the sticky header */
+main section{
+    scroll-margin-top: 90px;
+}
+
+/* ---------- 1. Hero ---------- */
+main section.home-hero{
+    max-width: none;
+    margin: 0;
+    min-height: 75vh;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                      url("./images/faizur-rehman-xqh-RlfJVx4-unsplash.jpg");
+    background-size: cover;
+    background-position: center;
+}
+.home-hero h1{
+    font-size: 70px;
+    animation: rise 1.2s ease both;
+}
+.home-hero p{
+    font-size: 22px;
+    max-width: 640px;
+    margin-top: 15px;
+}
+.hero-actions{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+/* The main action stands out in the shop orange */
+.hero-actions .btn:first-child{
+    background: var(--accent);
+    border-color: var(--accent);
+}
+.hero-actions .btn:first-child:hover{
+    background: #fff;
+    border-color: #fff;
+    color: var(--accent);
+}
+@keyframes rise{
+    from{ opacity: 0; transform: translateY(30px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Section blocks ---------- */
+main section.block{
+    max-width: none;
+    margin: 0;
+    padding: 80px 20px;
+}
+.block.alt{
+    background: #f7f7f7;
+}
+.wrap{
+    max-width: 1200px;
+    margin: auto;
+}
+.section-head{
+    text-align: center;
+    margin-bottom: 45px;
+}
+.section-head h2{
+    font-size: 35px;
+    color: var(--ink);
+}
+/* small orange bar under every heading */
+.section-head h2::after{
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    margin: 12px auto 0;
+    background: var(--accent);
+    border-radius: 4px;
+}
+.section-head p{
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 18px;
+}
+.grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+.grid-3{
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.section-cta{
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Solid button for light backgrounds (.btn in style.css is for dark ones) */
+.btn-solid{
+    display: inline-block;
+    padding: 10px 28px;
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    font-size: 17px;
+    text-decoration: none;
+    transition: 0.4s ease;
+}
+.btn-solid:hover{
+    background: #fff;
+    color: var(--accent);
+}
+
+/* ---------- Services cards ---------- */
+.info-card{
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.info-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+.info-card .card-img{
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f2f2f2;
+    margin-bottom: 18px;
+}
+.info-card h3{
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+.info-card p{
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* ---------- Shop preview ---------- */
+.mini-product{
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.mini-product:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+.mini-product .thumb{
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f2f2f2;
+}
+.mini-product img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+.mini-product:hover img{
+    transform: scale(1.08);
+}
+.mini-product h3{
+    font-size: 19px;
+    margin: 12px 0 4px;
+}
+.mini-product .price{
+    font-weight: 600;
+    color: var(--accent);
+}
+
+/* ---------- Team preview ---------- */
+.team-card{
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+    padding: 30px 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+.team-card img{
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+}
+.team-card h3{
+    margin-top: 12px;
+    font-size: 20px;
+}
+.team-card span{
+    display: block;
+    color: var(--accent);
+    font-weight: 500;
+}
+.team-card p{
+    margin-top: 10px;
+    color: var(--muted);
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+/* ---------- About checklist ---------- */
+.checks{
+    list-style: none;
+    max-width: 600px;
+    margin: auto;
+}
+.checks li{
+    font-size: 19px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+.checks li:last-child{
+    border-bottom: none;
+}
+.checks i{
+    color: var(--accent);
+    margin-right: 10px;
+}
+
+/* ---------- Call to action ---------- */
+main section.block.cta-band{
+    background: var(--accent);
+    color: #fff;
+    text-align: center;
+}
+.cta-band h2{
+    font-size: 32px;
+}
+.cta-band p{
+    margin: 10px 0 25px;
+    font-size: 18px;
+}
+.cta-band .btn-solid{
+    background: #fff;
+    color: var(--accent);
+    border-color: #fff;
+}
+.cta-band .btn-solid:hover{
+    background: transparent;
+    color: #fff;
+}
+
+/* ---------- Mobile ---------- */
+@media screen and (max-width: 800px){
+    .home-hero h1{ font-size: 36px; }
+    .home-hero p{ font-size: 18px; }
+    main section.block{ padding: 50px 20px; }
+    .section-head h2{ font-size: 28px; }
+    .cta-band h2{ font-size: 26px; }
+}

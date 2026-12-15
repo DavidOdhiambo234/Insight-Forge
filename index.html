@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Insight Forge</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="home.css">
+    <script src="site.js"></script>
+</head>
+<body>
+
+    <!-- ============ HEADER (same on every page) ============ -->
+    <header>
+        <div class="main">
+            <a href="index.html" class="mobile-brand">INSIGHT <span>FORGE</span></a>
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fa fa-bars"></i>
+            </button>
+
+            <nav>
+                <ul class="menu">
+                    <li class="active"><a href="index.html"><i class="fa fa-home"></i> Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="services.html">Team</a></li>
+                    <li><a href="shop.html">Laptop spares</a></li>
+                    <li class="has-sub">
+                        <a href="#"><i class="fa fa-caret-down"></i> More contents</a>
+                        <div class="sub-menu">
+                            <ul>
+                                <li><a href="#">Blog</a></li>
+                                <li><a href="#">Contact</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ============ 1. HERO ============ -->
+        <section class="home-hero">
+            <h1>TECH SERVICES</h1>
+            <p>Laptop repair, genuine spare parts and basic tech skills, all in one place.</p>
+            <div class="hero-actions">
+                <a href="#" class="btn">BOOK A SERVICE</a>
+                <a href="#" class="btn">LEARN BASIC SKILLS</a>
+                <a href="shop.html" class="btn">VISIT THE SHOP</a>
+                <a href="login.html" class="btn">LOGIN/SIGNUP</a>
+            </div>
+        </section>
+
+        <!-- ============ 2. SERVICES ============ -->
+        <section class="block" id="services">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <h2>What we do</h2>
+                    <p>Fast, honest help for your laptop and your skills.</p>
+                </div>
+                <div class="grid">
+                    <article class="info-card" data-reveal>
+                        <img class="card-img" src="images/laptop diagnosis.jpg" alt="Laptop diagnosis">
+                        <h3>Laptop Diagnosis</h3>
+                        <p>We find the real fault before any repair, so you only pay for what is needed.</p>
+                    </article>
+                    <article class="info-card" data-reveal>
+                        <img class="card-img" src="images/diagnosis 2.jpg" alt="BIOS programming">
+                        <h3>BIOS Programming</h3>
+                        <p>BIOS fixes, resets and updates for laptops that will not start or are locked.</p>
+                    </article>
+                    <article class="info-card" data-reveal>
+                        <img class="card-img" src="images/diagnosis 3.jpg" alt="Upgrades and spares">
+                        <h3>Upgrades &amp; Spares</h3>
+                        <p>RAM, NVMe SSDs, cables and more, fitted for you or bought from our shop.</p>
+                    </article>
+                    <article class="info-card" data-reveal>
+                        <img class="card-img" src="images/diagnosis 4.jpg" alt="Basic skills training">
+                        <h3>Basic Skills Training</h3>
+                        <p>Learn the computer skills you need, step by step, at your own pace.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 3. SHOP PREVIEW ============ -->
+        <section class="block alt" id="shop-preview">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <h2>From our shop</h2>
+                    <p>A few of the laptops and spare parts you can order today.Order and pay online after delivery and agreement that the product is as described.</p>
+                </div>
+                <div class="grid">
+                    <a class="mini-product" href="shop.html" data-reveal>
+                        <div class="thumb"><img src="images/Laptop.jpg" alt="Laptop"></div>
+                        <h3>Laptop</h3>
+                        <span class="price">2900.99 sh</span>
+                    </a>
+                    <a class="mini-product" href="shop.html" data-reveal>
+                        <div class="thumb"><img src="images/—Pngtree—laptop ram_18122500.png" alt="4GB RAM"></div>
+                        <h3>4GB RAM</h3>
+                        <span class="price">2500 sh</span>
+                    </a>
+                    <a class="mini-product" href="shop.html" data-reveal>
+                        <div class="thumb"><img src="images/—Pngtree—nvme ssd_20485576.png" alt="NVMe SSD"></div>
+                        <h3>NVMe SSD</h3>
+                        <span class="price">3500 sh</span>
+                    </a>
+                    <a class="mini-product" href="shop.html" data-reveal>
+                        <div class="thumb"><img src="images/MacBook.jpg" alt="MacBook"></div>
+                        <h3>MacBook</h3>
+                        <span class="price">40,000 sh</span>
+                    </a>
+                </div>
+                <div class="section-cta">
+                    <a href="shop.html" class="btn-solid">View all products <i class="fa fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 4. TEAM PREVIEW ============ -->
+        <section class="block" id="team-preview">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <h2>Meet the team</h2>
+                    <p>The people who will fix your laptop and teach you new skills.</p>
+                </div>
+                <div class="grid grid-3">
+                    <article class="team-card" data-reveal>
+                        <img src="images/michael-dam-mEZ3PoFGs_k-unsplash.jpg" alt="John Doe">
+                        <h3>John Doe</h3>
+                        <span>Marketing Specialist</span>
+                        <p>I have over 10 years of experience in marketing and sales.</p>
+                    </article>
+                    <article class="team-card" data-reveal>
+                        <img src="images/profile2.avif" alt="Victor Johnson">
+                        <h3>Victor Johnson</h3>
+                        <span>Android Developer</span>
+                        <p>I have over 10 years of experience in Android development and design.</p>
+                    </article>
+                    <article class="team-card" data-reveal>
+                        <img src="images/mathew-schwartz-iGheu30xAi8-unsplash.jpg" alt="Someone Name">
+                        <h3>Someone Name</h3>
+                        <span>Web Developer</span>
+                        <p>I have over 10 years of experience in web development and design.</p>
+                    </article>
+                </div>
+                <div class="section-cta">
+                    <a href="services.html" class="btn-solid">See the whole team <i class="fa fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 5. ABOUT / WHY US ============ -->
+        <section class="block alt" id="about">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <h2>Why Insight Forge</h2>
+                    <p>We combine repair, parts and training so you do not need to go anywhere else.</p>
+                </div>
+                <ul class="checks" data-reveal>
+                    <li><i class="fa fa-check-circle"></i> Diagnosis first, so there are no surprise repairs</li>
+                    <li><i class="fa fa-check-circle"></i> Spare parts and laptops sold in the same place</li>
+                    <li><i class="fa fa-check-circle"></i> Friendly training for beginners</li>
+                </ul>
+            </div>
+        </section>
+
+        
+
+    </main>
+
+    <!-- ============ FOOTER (copy this block to every page) ============ -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="index.html" class="brand">INSIGHT <span>FORGE</span></a>
+                <p>Laptop repair, spare parts and tech training. We fix the hard problems and teach you to handle the easy ones.</p>
+            </div>
+
+            <div>
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="services.html">Team</a></li>
+                    <li><a href="shop.html">Laptop spares</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms &amp; Conditions</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Connect</h4>
+                <div class="social">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="inner">
+                <p>&copy; <span id="year">2026</span> Insight Forge. All rights reserved.</p>
+                <a href="#">Back to top <i class="fa fa-arrow-up"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
