@@ -67,7 +67,29 @@ document.addEventListener("DOMContentLoaded", () => {
         items.forEach((el) => el.classList.add("in-view"));
     }
 
-    /* ---------- 4. Footer year updates itself ---------- */
+    /* ---------- 4. Booking form: opens WhatsApp with the details filled in ---------- */
+    const bookingForm = document.getElementById("booking-form");
+    if (bookingForm) {
+        bookingForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const number = bookingForm.dataset.whatsapp;   // set in index.html
+            const data = new FormData(bookingForm);
+            const text =
+                "Hello Insight Forge, I would like to book a service.\n" +
+                "Name: " + data.get("name") + "\n" +
+                "Phone: " + data.get("phone") + "\n" +
+                "Service: " + data.get("service") + "\n" +
+                "Details: " + (data.get("message") || "-");
+            window.open(
+                "https://wa.me/" + number + "?text=" + encodeURIComponent(text),
+                "_blank",
+                "noopener"
+            );
+            bookingForm.reset();
+        });
+    }
+
+    /* ---------- 5. Footer year updates itself ---------- */
     const year = document.getElementById("year");
     if (year) year.textContent = new Date().getFullYear();
 });

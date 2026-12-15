@@ -28,7 +28,8 @@ header{
 }
 
 /* Anchor links should not hide under the sticky header */
-main section{
+main section,
+main [id]{
     scroll-margin-top: 90px;
 }
 
@@ -45,7 +46,7 @@ main section.home-hero{
     text-align: center;
     color: #fff;
     background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
-                      url("./images/faizur-rehman-xqh-RlfJVx4-unsplash.jpg");
+                      var(--banner-img);
     background-size: cover;
     background-position: center;
 }
@@ -58,12 +59,26 @@ main section.home-hero{
     max-width: 640px;
     margin-top: 15px;
 }
+.hero-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 8px 18px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50px;
+}
+.hero-badge i{
+    color: var(--accent);
+}
 .hero-actions{
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
-    margin-top: 30px;
+    margin-top: 28px;
 }
 /* The main action stands out in the shop orange */
 .hero-actions .btn:first-child{
@@ -75,9 +90,57 @@ main section.home-hero{
     border-color: #fff;
     color: var(--accent);
 }
+.hero-link{
+    margin-top: 20px;
+    color: #fff;
+    font-size: 17px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.hero-link:hover{
+    color: var(--accent);
+}
 @keyframes rise{
     from{ opacity: 0; transform: translateY(30px); }
     to{ opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 2. Trust strip ---------- */
+main section.trust{
+    max-width: none;
+    margin: 0;
+    padding: 28px 20px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+}
+.trust-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+.trust-item{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.trust-item > i{
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+    color: var(--accent);
+    background: rgba(227, 95, 38, 0.1);
+    border-radius: 50%;
+}
+.trust-item strong{
+    display: block;
+    font-size: 16px;
+}
+.trust-item span{
+    font-size: 14px;
+    color: var(--muted);
 }
 
 /* ---------- Section blocks ---------- */
@@ -112,7 +175,8 @@ main section.block{
     border-radius: 4px;
 }
 .section-head p{
-    margin-top: 12px;
+    margin: 12px auto 0;
+    max-width: 640px;
     color: var(--muted);
     font-size: 18px;
 }
@@ -139,6 +203,7 @@ main section.block{
     border-radius: 6px;
     font-size: 17px;
     text-decoration: none;
+    cursor: pointer;
     transition: 0.4s ease;
 }
 .btn-solid:hover{
@@ -247,53 +312,230 @@ main section.block{
     font-size: 15px;
 }
 
-/* ---------- About checklist ---------- */
+/* ---------- Why Insight Forge ---------- */
 .checks{
     list-style: none;
-    max-width: 600px;
+    max-width: 700px;
     margin: auto;
 }
 .checks li{
-    font-size: 19px;
-    padding: 12px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
     border-bottom: 1px solid #e5e5e5;
 }
 .checks li:last-child{
     border-bottom: none;
 }
 .checks i{
+    flex: none;
+    margin-top: 4px;
+    font-size: 20px;
     color: var(--accent);
-    margin-right: 10px;
+}
+.checks strong{
+    display: block;
+    font-size: 19px;
+}
+.checks span{
+    color: var(--muted);
+    line-height: 1.5;
 }
 
-/* ---------- Call to action ---------- */
-main section.block.cta-band{
+/* ---------- How it works ---------- */
+.steps{
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+.steps li{
+    text-align: center;
+    padding: 10px 15px;
+}
+.step-num{
+    display: inline-grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 14px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 50%;
+}
+.steps h3{
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+.steps p{
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* ---------- Reviews (used when you un-comment the section) ---------- */
+.review{
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+.review p{
+    font-style: italic;
+    line-height: 1.6;
+}
+.review cite{
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+    font-style: normal;
+    color: var(--accent);
+}
+
+/* ---------- FAQ ---------- */
+.faq{
+    max-width: 800px;
+    margin: auto;
+}
+.faq details{
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+.faq summary{
+    list-style: none;
+    padding: 18px 22px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+.faq summary::-webkit-details-marker{
+    display: none;
+}
+.faq summary::after{
+    content: "+";
+    flex: none;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--accent);
+    transition: transform 0.3s ease;
+}
+.faq details[open] summary::after{
+    transform: rotate(45deg);
+}
+.faq details p{
+    padding: 0 22px 20px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* ---------- Book a service + contact ---------- */
+main section.block.book-band{
     background: var(--accent);
     color: #fff;
-    text-align: center;
 }
-.cta-band h2{
-    font-size: 32px;
+.book-grid{
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 45px;
+    align-items: start;
 }
-.cta-band p{
+.book-info h2{
+    font-size: 34px;
+}
+.book-info p{
     margin: 10px 0 25px;
     font-size: 18px;
 }
-.cta-band .btn-solid{
-    background: #fff;
-    color: var(--accent);
-    border-color: #fff;
+.contact-details{
+    list-style: none;
 }
-.cta-band .btn-solid:hover{
-    background: transparent;
+.contact-details li{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 17px;
+}
+.contact-details i{
+    flex: none;
+    width: 20px;
+    margin-top: 4px;
+    text-align: center;
+}
+.contact-details a{
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.booking-card{
+    background: #fff;
+    color: var(--ink);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+.booking-card h3{
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+.booking-card label{
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.booking-card input,
+.booking-card select,
+.booking-card textarea{
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+.booking-card input:focus,
+.booking-card select:focus,
+.booking-card textarea:focus{
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+.booking-card .btn-solid{
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+.booking-card .btn-solid:hover{
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
     color: #fff;
 }
 
 /* ---------- Mobile ---------- */
+@media screen and (max-width: 900px){
+    .book-grid{
+        grid-template-columns: 1fr;
+    }
+}
 @media screen and (max-width: 800px){
     .home-hero h1{ font-size: 36px; }
     .home-hero p{ font-size: 18px; }
     main section.block{ padding: 50px 20px; }
     .section-head h2{ font-size: 28px; }
-    .cta-band h2{ font-size: 26px; }
+    .book-info h2{ font-size: 28px; }
+    .booking-card{ padding: 22px; }
 }

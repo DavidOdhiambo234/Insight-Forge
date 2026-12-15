@@ -14,7 +14,7 @@
 
     /* ONE place for the banner photo. Use the same file your header uses
        in style.css, and the hero and the footer will both match it. */
-    --banner-img: url("./images/bhautik-patel-NVprB2Xt1bA-unsplash.jpg");
+    --banner-img: url("./images/faizur-rehman-xqh-RlfJVx4-unsplash.jpg");
 }
 
 /* ---------- Scroll reveal (only active when JavaScript runs) ---------- */
@@ -110,7 +110,7 @@ footer.site-footer{
     text-align: left;
     color: #c9ced6;
     background-image: linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.9)),
-                      var(--banner-img);
+                      url("./images/bhautik-patel-NVprB2Xt1bA-unsplash.jpg");
     background-size: cover;
     background-position: center;
     border-top: 3px solid var(--accent);
@@ -236,4 +236,78 @@ footer.site-footer{
         justify-content: center;
         text-align: center;
     }
+}
+
+/* =========================================================
+   ADDITIONS: skip link, header buttons, footer contact info
+   ========================================================= */
+
+/* Skip link (helps keyboard and screen reader users) */
+.skip-link{
+    position: absolute;
+    left: -999px;
+    top: 0;
+    z-index: 200;
+    padding: 10px 16px;
+    color: #fff;
+    text-decoration: none;
+    background: var(--accent);
+}
+.skip-link:focus{
+    left: 10px;
+    top: 10px;
+}
+
+/* Slightly tighter desktop menu so the extra button fits on one line */
+@media screen and (min-width: 801px){
+    .menu{
+        font-size: 19px;
+    }
+    .menu > li > a{
+        padding: 5px 12px;
+    }
+}
+
+/* "Login / Sign up" button in the menu */
+.menu li.nav-cta a{
+    border: 1px solid #fff;
+    border-radius: 6px;
+}
+@media screen and (min-width: 801px){
+    .menu li.nav-cta{
+        margin-left: 8px;
+    }
+}
+.menu li.nav-cta a:hover{
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+/* Footer contact list */
+.contact-list{
+    margin-top: 20px;
+}
+.contact-list li{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #aeb4bf;
+}
+.contact-list i{
+    flex: none;
+    width: 16px;
+    margin-top: 4px;
+    text-align: center;
+    color: var(--accent);
+}
+
+/* Small print under the copyright */
+.footer-bottom .legal-note{
+    flex-basis: 100%;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #8b919c;
 }
