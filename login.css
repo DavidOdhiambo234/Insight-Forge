@@ -1,6 +1,7 @@
 /* =========================================================
-   LOGIN-ONLY STYLES. Load AFTER style.css.
-   Header, menu, dropdown, footer and the site font come from style.css.
+   LOGIN-ONLY STYLES (no header, no footer).
+   Load order: style.css -> site.css -> login.css
+   Colors and the banner photo come from the variables in site.css.
    ========================================================= */
 
 body{
@@ -9,22 +10,19 @@ body{
     flex-direction: column;
 }
 
-/* Header stays visible while scrolling, same as shop.html */
-header{
-    position: sticky;
-    top: 0;
-    z-index: 99;
-}
-
-/* White area that holds the ring */
+/* Full-page banner photo with a dark overlay (same look as the home hero) */
 main.login-page{
     flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #fff;
+    min-height: 100vh;
     padding: 170px 20px;           /* room for the ring, which is bigger than its box */
     overflow: hidden;              /* also hides panels waiting off to the side */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+                      var(--banner-img);
+    background-size: cover;
+    background-position: center;
 }
 
 /* ---------- The ring ---------- */
@@ -44,7 +42,7 @@ main.login-page{
     left: 0;
     width: 25px;
     height: 6px;
-    background: #2c4766;
+    background: rgba(255, 255, 255, 0.25);
     border-radius: 8px;
     transform-origin: calc(var(--ring-size) / 2);   /* always the exact centre of the ring */
     transform: scale(var(--ring-scale)) rotate(calc(var(--i) * (360deg / 50)));
@@ -52,13 +50,13 @@ main.login-page{
     animation-delay: calc(var(--i) * (3s / 50));
 }
 @keyframes animateBlink{
-    0%   { background: #0ef; }
-    25%  { background: #2c4766; }
+    0%   { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    25%  { background: rgba(255, 255, 255, 0.25); box-shadow: 0 0 0 transparent; }
 }
 
 /* ---------- Sliding panels (login / signup / forgot) ---------- */
 
-/* A round window exactly the size of the ring's inner edge, centred in the ring.
+/* A TRANSPARENT round window exactly the size of the ring's inner edge.
    All three forms live INSIDE it and swipe through it. */
 .panels{
     --inner: calc((var(--ring-size) / 2 - 25px) * var(--ring-scale));   /* inner radius of the dashes */
@@ -69,22 +67,22 @@ main.login-page{
     height: calc(var(--inner) * 2 - 6px);
     display: grid;                                /* stacks the panels on top of each other, centred */
     place-items: center;
-    clip-path: circle(50%);                       /* anything outside the circle is hidden */
+    background: transparent;                      /* the photo shows through */
+    color: #fff;
+    clip-path: circle(50%);                       /* needed for the slide effect */
 }
 
 .panel{
     --step: 100%;                                 /* one panel width */
     grid-area: 1 / 1;                             /* all panels share the same spot */
     width: 100%;
-    /* Each panel sits (idx - active) panels away from the centre.
-       Going to signup moves login LEFT while signup arrives from the RIGHT. */
     transform: translateX(calc((var(--idx) - var(--active)) * var(--step)));
     visibility: hidden;
     transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.7s;
     will-change: transform;
 }
 .panel.is-active{
-    visibility: visible;                          /* shown at once; the leaving panel stays visible until its slide ends */
+    visibility: visible;
     transition-delay: 0s;
 }
 
@@ -94,12 +92,13 @@ main.login-page{
 }
 .panel h2{
     font-size: 2em;
-    color: #000;
+    color: #fff;
     text-align: center;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 .hint{
     font-size: 0.85em;
-    color: #555;
+    color: rgba(255, 255, 255, 0.85);
     text-align: center;
     margin-top: 12px;
 }
@@ -112,17 +111,17 @@ main.login-page{
     width: 100%;
     height: 50px;
     background: transparent;
-    border: 2px solid #000;
+    border: 2px solid rgba(255, 255, 255, 0.7);
     outline: none;
     border-radius: 40px;
     font-size: 1em;
-    color: #000;
+    color: #fff;
     padding: 0 20px;
     transition: 0.5s ease;
 }
 .input-box input:focus,
 .input-box input:valid{
-    border-color: #0ef;
+    border-color: var(--accent);
 }
 .input-box label{
     position: absolute;
@@ -130,22 +129,30 @@ main.login-page{
     left: 20px;
     transform: translateY(-50%);
     font-size: 1em;
-    color: #555;                   /* was white, invisible on a white background */
+    color: rgba(255, 255, 255, 0.8);
     pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     transition: 0.5s ease;
 }
+/* With a transparent background the label floats ABOVE the field
+   instead of cutting through the border */
 .input-box input:focus ~ label,
 .input-box input:valid ~ label{
-    top: 1px;
+    top: -10px;
+    left: 18px;
     font-size: 0.8em;
-    background: #fff;              /* matches the page so it "cuts" the border */
-    padding: 0 6px;
-    color: #0098a8;                /* darker cyan so it is readable on white */
+    color: var(--accent);
+}
+
+/* Stop the browser's autofill from painting a white or yellow box */
+.input-box input:-webkit-autofill{
+    -webkit-text-fill-color: #fff;
+    transition: background-color 9999s ease-in-out 0s;
 }
 
 /* Signup has 3 fields, so tighten it to stay inside the ring */
 .panel.compact form{ padding: 0 calc((100% - 280px) / 2); }
-.panel.compact .input-box{ margin: 14px 0; }
+.panel.compact .input-box{ margin: 20px 0; }
 .panel.compact .input-box input{ height: 44px; }
 
 .forgot-pass{
@@ -154,24 +161,30 @@ main.login-page{
 }
 .forgot-pass a{
     font-size: 0.85em;
-    color: #333;                   /* was white, invisible on a white background */
+    color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
 }
 .forgot-pass a:hover{
+    color: var(--accent);
     text-decoration: underline;
 }
 
+/* Main button in the shop orange (overrides the .btn from style.css) */
 .panel .btn{
     width: 100%;
     height: 45px;
-    background: #0ef;
+    background: var(--accent);
     border: none;
     outline: none;
     border-radius: 40px;
     cursor: pointer;
     font-size: 1em;
-    color: #1f293a;
+    color: #fff;
     font-weight: 600;
+}
+.panel .btn:hover{
+    background: var(--accent-dark);
+    color: #fff;
 }
 .panel .hint + .input-box{ margin-bottom: 22px; }
 
@@ -182,11 +195,13 @@ main.login-page{
 .panel.compact .switch-link{ margin: 14px 0 6px; }
 .switch-link a{
     font-size: 1em;
-    color: #000;
+    color: var(--accent);
     text-decoration: none;
     font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 .switch-link a:hover{
+    color: #fff;
     text-decoration: underline;
 }
 

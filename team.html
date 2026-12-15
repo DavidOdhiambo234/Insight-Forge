@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team | Insight Forge</title>
+
+    <!-- Poppins font (used inside the team cards only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (same version as the other pages) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css">
+
+    <!-- Shared styles first, then page styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="team.css">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="home.css">
+    <script src="site.js"></script>
+</head>
+<body>
+
+   <!-- ============ HEADER (same on every page) ============ -->
+    <header>
+        <div class="main">
+            <a href="index.html" class="mobile-brand">INSIGHT <span>FORGE</span></a>
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fa fa-bars"></i>
+            </button>
+
+            <nav>
+                <ul class="menu">
+                    <li class="active"><a href="index.html" aria-current="page"><i class="fa fa-home"></i> Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="shop.html#spares">Laptop spares</a></li>
+                    <li class="has-sub">
+                        <a href="#"><i class="fa fa-caret-down"></i> More contents</a>
+                        <div class="sub-menu">
+                            <ul>
+                                <li><a href="#faq">FAQ</a></li>
+                                <li><a href="#contact">Contact</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                   
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="team">
+            <h1 class="section-title">Meet our team</h1>
+            <p class="section-sub">The people who repair your laptop and teach you new skills.</p>
+
+            <div class="team-slider">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+
+                        <!-- TEAM MEMBER 1 (copy this block to add more) -->
+                        <div class="swiper-slide card">
+                            <div class="card-content">
+                                <div class="image">
+                                    <img src="images/margo-evardson-1cA7gmiAhww-unsplash.jpg" alt="Profile photo">
+                                </div>
+                                <div class="media-icons">
+                                    <i class="fa-brands fa-facebook"></i>
+                                    <i class="fa-brands fa-twitter"></i>
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div class="name-profession">
+                                    <span class="name">David Odhiambo</span>
+                                    <span class="profession">Apple Certified Mac Technician and the CEO</span>
+                                    
+                                </div>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                </div>
+                                <div class="card-buttons">
+                                    <button class="aboutMe">About Me</button>
+                                    <button class="hireMe">Hire Me</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TEAM MEMBER 2 -->
+                        <div class="swiper-slide card">
+                            <div class="card-content">
+                                <div class="image">
+                                    <img src="images/profile2.avif" alt="Profile photo">
+                                </div>
+                                <div class="media-icons">
+                                    <i class="fa-brands fa-facebook"></i>
+                                    <i class="fa-brands fa-twitter"></i>
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div class="name-profession">
+                                    <span class="name">Victor Johnson</span>
+                                    <span class="profession">Apple Certified Support Technician</span>
+                                </div>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                </div>
+                                <div class="card-buttons">
+                                    <button class="aboutMe">About Me</button>
+                                    <button class="hireMe">Hire Me</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TEAM MEMBER 3 -->
+                        <div class="swiper-slide card">
+                            <div class="card-content">
+                                <div class="image">
+                                    <img src="images/nigel-hoare-_jQ1Vxohi0A-unsplash.jpg" alt="Profile photo">
+                                </div>
+                                <div class="media-icons">
+                                    <i class="fa-brands fa-facebook"></i>
+                                    <i class="fa-brands fa-twitter"></i>
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div class="name-profession">
+                                    <span class="name">Someone Name</span>
+                                    <span class="profession">Web Developer</span>
+                                </div>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                </div>
+                                <div class="card-buttons">
+                                    <button class="aboutMe">About Me</button>
+                                    <button class="hireMe">Hire Me</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TEAM MEMBER 4 -->
+                        <div class="swiper-slide card">
+                            <div class="card-content">
+                                <div class="image">
+                                    <img src="images/profile2.avif" alt="Profile photo">
+                                </div>
+                                <div class="media-icons">
+                                    <i class="fa-brands fa-facebook"></i>
+                                    <i class="fa-brands fa-twitter"></i>
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div class="name-profession">
+                                    <span class="name">Someone Name</span>
+                                    <span class="profession">Web Developer</span>
+                                </div>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                </div>
+                                <div class="card-buttons">
+                                    <button class="aboutMe">About Me</button>
+                                    <button class="hireMe">Hire Me</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TEAM MEMBER 5 -->
+                        <div class="swiper-slide card">
+                            <div class="card-content">
+                                <div class="image">
+                                    <img src="images/profile2.avif" alt="Profile photo">
+                                </div>
+                                <div class="media-icons">
+                                    <i class="fa-brands fa-facebook"></i>
+                                    <i class="fa-brands fa-twitter"></i>
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div class="name-profession">
+                                    <span class="name">Someone Name</span>
+                                    <span class="profession">Web Developer</span>
+                                </div>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                </div>
+                                <div class="card-buttons">
+                                    <button class="aboutMe">About Me</button>
+                                    <button class="hireMe">Hire Me</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TEAM MEMBER 6 -->
+                        <div class="swiper-slide card">
+                            <div class="card-content">
+                                <div class="image">
+                                    <img src="images/profile2.avif" alt="Profile photo">
+                                </div>
+                                <div class="media-icons">
+                                    <i class="fa-brands fa-facebook"></i>
+                                    <i class="fa-brands fa-twitter"></i>
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div class="name-profession">
+                                    <span class="name">Someone Name</span>
+                                    <span class="profession">Web Developer</span>
+                                </div>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                </div>
+                                <div class="card-buttons">
+                                    <button class="aboutMe">About Me</button>
+                                    <button class="hireMe">Hire Me</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TEAM MEMBER 7 -->
+                        <div class="swiper-slide card">
+                            <div class="card-content">
+                                <div class="image">
+                                    <img src="images/profile2.avif" alt="Profile photo">
+                                </div>
+                                <div class="media-icons">
+                                    <i class="fa-brands fa-facebook"></i>
+                                    <i class="fa-brands fa-twitter"></i>
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div class="name-profession">
+                                    <span class="name">Someone Name</span>
+                                    <span class="profession">Web Developer</span>
+                                </div>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                </div>
+                                <div class="card-buttons">
+                                    <button class="aboutMe">About Me</button>
+                                    <button class="hireMe">Hire Me</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TEAM MEMBER 8 -->
+                        <div class="swiper-slide card">
+                            <div class="card-content">
+                                <div class="image">
+                                    <img src="images/profile2.avif" alt="Profile photo">
+                                </div>
+                                <div class="media-icons">
+                                    <i class="fa-brands fa-facebook"></i>
+                                    <i class="fa-brands fa-twitter"></i>
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div class="name-profession">
+                                    <span class="name">Someone Name</span>
+                                    <span class="profession">Web Developer</span>
+                                </div>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                </div>
+                                <div class="card-buttons">
+                                    <button class="aboutMe">About Me</button>
+                                    <button class="hireMe">Hire Me</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            grabCursor: true,
+            breakpoints: {
+                640: { slidesPerView: 2 },
+                1000: { slidesPerView: 3 }
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+    </script>
+     <!-- ============ FOOTER (copy this block to every page) ============ -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="index.html" class="brand">INSIGHT <span>FORGE</span></a>
+                <p>Laptop repair, spare parts and tech training. We fix the hard problems and teach you to handle the easy ones.</p>
+            </div>
+
+            <div>
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="services.html">Team</a></li>
+                    <li><a href="shop.html#spares">Laptop spares</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms &amp; Conditions</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Connect</h4>
+                <div class="social">
+                    <a href="https://wa.me/254791567667" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="tel:+254791567667" aria-label="Call us"><i class="fa fa-phone"></i></a>
+                    <a href="mailto:info@yourdomain.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+                </div>
+                <ul class="contact-list">
+                    <li><i class="fa fa-phone"></i> <a href="tel:+254791567667">+254 791 567 667</a></li>
+                    <li><i class="fa-regular fa-envelope"></i> <a href="mailto:info@yourdomain.com">info@yourdomain.com</a></li>
+                    <li><i class="fa fa-clock"></i> [8:00 AM - 6:00 PM]</li>
+                    <li><i class="fa fa-location-dot"></i>[Kajiado, Ongata Rongai Next to Maasai Lodge]</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="inner">
+                <p>&copy; <span id="year">2026</span> Insight Forge. All rights reserved.</p>
+                <a href="#">Back to top <i class="fa fa-arrow-up"></i></a>
+                <p class="legal-note">Insight Forge is an independent repair provider. Apple, Mac, iPhone and iPad are trademarks of Apple Inc.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -31,9 +31,27 @@
     .js [data-reveal]{ opacity: 1; transform: none; transition: none; }
 }
 
-/* ---------- Mobile menu button (hidden on desktop) ---------- */
-.nav-toggle,
+/* ---------- Header: brand on the left, menu pushed to the right ---------- */
 .mobile-brand{
+    display: inline-block;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.mobile-brand span{
+    color: var(--accent);
+}
+@media screen and (min-width: 801px){
+    .main{
+        justify-content: space-between;
+    }
+}
+
+/* Mobile menu button (hidden on desktop) */
+.nav-toggle{
     display: none;
 }
 
@@ -110,7 +128,7 @@ footer.site-footer{
     text-align: left;
     color: #c9ced6;
     background-image: linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.9)),
-                      url("./images/bhautik-patel-NVprB2Xt1bA-unsplash.jpg");
+                      var(--banner-img);
     background-size: cover;
     background-position: center;
     border-top: 3px solid var(--accent);
@@ -310,4 +328,22 @@ footer.site-footer{
     font-size: 12px;
     line-height: 1.6;
     color: #8b919c;
+}
+
+/* =========================================================
+   GLOBAL LAYOUT (every page): footer sits at the bottom on short
+   pages, and the header stays visible while scrolling
+   ========================================================= */
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main{
+    flex: 1;
+}
+header{
+    position: sticky;
+    top: 0;
+    z-index: 99;
 }

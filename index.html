@@ -17,51 +17,20 @@
 </head>
 <body>
 
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <!-- ============ HEADER (same on every page) ============ -->
-    <header>
-        <div class="main">
-            <a href="index.html" class="mobile-brand">INSIGHT <span>FORGE</span></a>
-            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-                <i class="fa fa-bars"></i>
-            </button>
-
-            <nav>
-                <ul class="menu">
-                    <li class="active"><a href="index.html" aria-current="page"><i class="fa fa-home"></i> Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="services.html">Team</a></li>
-                    <li><a href="shop.html#spares">Laptop spares</a></li>
-                    <li class="has-sub">
-                        <a href="#"><i class="fa fa-caret-down"></i> More contents</a>
-                        <div class="sub-menu">
-                            <ul>
-                                <li><a href="#faq">FAQ</a></li>
-                                <li><a href="#contact">Contact</a></li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="nav-cta"><a href="login.html">Login / Sign up</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <script>siteHeader();</script>
 
     <main id="main">
 
         <!-- ============ 1. HERO ============ -->
         <section class="home-hero">
-            <h1> TECH SERVICES</h1>
+            <h1>TECH SERVICES</h1>
             <p>Laptop repair, genuine spare parts and basic tech skills, all in one place.</p>
             <div class="hero-badge"><i class="fa fa-certificate"></i> Led by an Apple Certified Mac Technician</div>
             <div class="hero-actions">
                 <a href="#book" class="btn">BOOK A SERVICE</a>
                 <a href="shop.html" class="btn">VISIT THE SHOP</a>
             </div>
-            <a href="#training" class="hero-link">Learn basic skills <i class="fa fa-arrow-right"></i></a>
+            <a href="enroll.html" class="hero-link">Learn basic skills <i class="fa fa-arrow-right"></i></a>
         </section>
 
         <!-- ============ 2. TRUST STRIP ============ -->
@@ -113,7 +82,11 @@
                         <img class="card-img" src="images/diagnosis 4.jpg" alt="Basic skills training" loading="lazy" decoding="async">
                         <h3>Basic Skills Training</h3>
                         <p>Learn the computer skills you need, step by step, at your own pace.</p>
+                        <a class="card-link" href="enroll.html">Enrol now <i class="fa fa-arrow-right"></i></a>
                     </article>
+                </div>
+                <div class="section-cta">
+                    <a href="services.html" class="btn-solid">See all repair services <i class="fa fa-arrow-right"></i></a>
                 </div>
             </div>
         </section>
@@ -176,14 +149,14 @@
                         <p>Experienced in providing technical support and resolving issues related to Apple products.</p>
                     </article>
                     <article class="team-card" data-reveal>
-                        <img src="images/mathew-schwartz-iGheu30xAi8-unsplash.jpg" alt="Team member" loading="lazy" decoding="async">
-                        <h3>Someone Name</h3> <!-- EDIT: real name -->
+                        <img src="images/margo-evardson-1cA7gmiAhww-unsplash.jpg" alt="Team member" loading="lazy" decoding="async">
+                        <h3>Margo Aziz</h3> <!-- EDIT: real name -->
                         <span>Apple Certified IT Professional (ACIT)</span>
                         <p>Skilled in managing and maintaining Apple IT infrastructure, ensuring optimal performance and security.</p>
                     </article>
                 </div>
                 <div class="section-cta">
-                    <a href="services.html" class="btn-solid">See the whole team <i class="fa fa-arrow-right"></i></a>
+                    <a href="team.html" class="btn-solid">See the whole team <i class="fa fa-arrow-right"></i></a>
                 </div>
             </div>
         </section>
@@ -217,6 +190,9 @@
                         <span>Learn the basics step by step, at your own pace.</span></div>
                     </li>
                 </ul>
+                <div class="section-cta">
+                    <a href="about.html" class="btn-solid">About our lab &amp; training <i class="fa fa-arrow-right"></i></a>
+                </div>
             </div>
         </section>
 
@@ -236,7 +212,9 @@
             </div>
         </section>
 
-       
+        <!-- ============ 8. REVIEWS ============
+             Hidden on purpose. When you have REAL customer reviews, fill them in
+             and remove the comment markers around this section.
 
         <section class="block alt" id="reviews">
             <div class="wrap">
@@ -250,7 +228,7 @@
             </div>
         </section>
 
-        
+        -->
 
         <!-- ============ 9. FAQ ============ -->
         <section class="block alt" id="faq">
@@ -294,15 +272,15 @@
                     <h2>Is your laptop giving you trouble?</h2>
                     <p>Book a service and we will get it running again.</p>
                     <ul class="contact-details">
-                        <li><i class="fa fa-phone"></i> <a href="tel:+254700000000">+254 700 000 000</a></li>
-                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/254700000000">WhatsApp us</a></li>
-                        <li><i class="fa-regular fa-envelope"></i> <a href="mailto:info@yourdomain.com">info@yourdomain.com</a></li>
-                        <li><i class="fa fa-clock"></i> [Add your working hours]</li>
-                        <li><i class="fa fa-location-dot"></i> [Add your shop address]</li>
+                        <li><i class="fa fa-phone"></i> <a href="tel:+254700000000" data-site-href="tel" data-site="phone">+254 700 000 000</a></li>
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/254700000000" data-site-href="whatsapp">WhatsApp us</a></li>
+                        <li><i class="fa-regular fa-envelope"></i> <a href="mailto:info@yourdomain.com" data-site-href="mail" data-site="email">info@yourdomain.com</a></li>
+                        <li><i class="fa fa-clock"></i> <span data-site="hours">[Add your working hours]</span></li>
+                        <li><i class="fa fa-location-dot"></i> <span data-site="address">[Add your shop address]</span></li>
                     </ul>
                 </div>
 
-                <form class="booking-card" id="booking-form" data-whatsapp="254700000000" data-reveal>
+                <form class="booking-card" id="booking-form" data-whatsapp="auto" data-reveal>
                     <h3>Book a service</h3>
                     <label for="b-name">Your name</label>
                     <input id="b-name" name="name" type="text" required autocomplete="name">
@@ -331,63 +309,7 @@
 
     </main>
 
-    <!-- ============ FOOTER (copy this block to every page) ============ -->
-    <footer class="site-footer">
-        <div class="footer-grid">
-
-            <div class="footer-brand">
-                <a href="index.html" class="brand">INSIGHT <span>FORGE</span></a>
-                <p>Laptop repair, spare parts and tech training. We fix the hard problems and teach you to handle the easy ones.</p>
-            </div>
-
-            <div>
-                <h4>Navigation</h4>
-                <ul>
-                    <li><a href="index.html#about">About</a></li>
-                    <li><a href="index.html#services">Services</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="services.html">Team</a></li>
-                    <li><a href="shop.html#spares">Laptop spares</a></li>
-                    <li><a href="index.html#faq">FAQ</a></li>
-                    <li><a href="index.html#contact">Contact</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4>Legal</h4>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms &amp; Conditions</a></li>
-                    <li><a href="#">Disclaimer</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4>Connect</h4>
-                <div class="social">
-                    <a href="https://wa.me/254700000000" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                    <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="tel:+254700000000" aria-label="Call us"><i class="fa fa-phone"></i></a>
-                    <a href="mailto:info@yourdomain.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-                </div>
-                <ul class="contact-list">
-                    <li><i class="fa fa-phone"></i> <a href="tel:+254700000000">+254 700 000 000</a></li>
-                    <li><i class="fa-regular fa-envelope"></i> <a href="mailto:info@yourdomain.com">info@yourdomain.com</a></li>
-                    <li><i class="fa fa-clock"></i> [Add your working hours]</li>
-                    <li><i class="fa fa-location-dot"></i> [Add your shop address]</li>
-                </ul>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            <div class="inner">
-                <p>&copy; <span id="year">2026</span> Insight Forge. All rights reserved.</p>
-                <a href="#">Back to top <i class="fa fa-arrow-up"></i></a>
-                <p class="legal-note">Insight Forge is an independent repair provider. Apple, Mac, iPhone and iPad are trademarks of Apple Inc.</p>
-            </div>
-        </div>
-    </footer>
+    <script>siteFooter();</script>
 
 </body>
 </html>

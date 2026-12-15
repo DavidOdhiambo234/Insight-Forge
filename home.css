@@ -539,3 +539,15 @@ main section.block.book-band{
     .book-info h2{ font-size: 28px; }
     .booking-card{ padding: 22px; }
 }
+
+/* Small link inside a service card */
+.card-link{
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+.card-link:hover{
+    text-decoration: underline;
+}
