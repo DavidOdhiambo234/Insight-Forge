@@ -760,3 +760,33 @@ fieldset.field{
         padding: 22px;
     }
 }
+/* ---------- Class times and fees card: match the site palette ---------- */
+.aside-card h3{
+    font-size: 22px;
+    color: var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--accent);   /* same orange line as the form headings */
+}
+.aside-card .row b{
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink);
+}
+.aside-card .row,
+.aside-card .row span{
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Links: orange instead of default blue/purple */
+.aside-card a,
+.aside-card a:visited{
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.aside-card a:hover{
+    color: var(--accent-dark);
+}

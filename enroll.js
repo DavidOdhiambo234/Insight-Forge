@@ -1,5 +1,5 @@
-/* Enrolment page: choose a course from the cards, check the form and
-   send the application by WhatsApp or email (no server needed). */
+/* Enrolment page: choose a course, check the form and send the application
+   by WhatsApp or email (no server needed). */
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("enroll-form");
     if (!form) return;
@@ -9,12 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // The "Apply for this course" buttons choose the course in the form
     document.querySelectorAll("[data-course]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            course.value = btn.dataset.course;
-        });
+        btn.addEventListener("click", () => { course.value = btn.dataset.course; });
     });
-
-    // Or arrive with ?course=Laptop%20Repair%20%26%20Diagnostics in the link
     const wanted = new URLSearchParams(location.search).get("course");
     if (wanted) course.value = wanted;
 
@@ -53,10 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Send on WhatsApp
     form.addEventListener("submit", (e) => {
         e.preventDefault();
-        if (!form.checkValidity()) {
-            form.reportValidity();
-            return;
-        }
+        if (!form.checkValidity()) { form.reportValidity(); return; }
         const url = "https://wa.me/" + window.SITE.whatsapp + "?text=" + encodeURIComponent(buildMessage());
         window.open(url, "_blank", "noopener");
         show("WhatsApp has opened with your application. Press Send there to complete it.");
@@ -64,10 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Send by email
     document.getElementById("enroll-email").addEventListener("click", () => {
-        if (!form.checkValidity()) {
-            form.reportValidity();
-            return;
-        }
+        if (!form.checkValidity()) { form.reportValidity(); return; }
         const subject = "Course application: " + form.elements["course"].value;
         location.href = "mailto:" + window.SITE.email +
             "?subject=" + encodeURIComponent(subject) +

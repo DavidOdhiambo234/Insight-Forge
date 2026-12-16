@@ -4,51 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shop | Insight Forge</title>
+    <meta name="description" content="Laptops and genuine spare parts from Insight Forge. Add to your cart and send your order on WhatsApp.">
+    <meta name="theme-color" content="#e35f26">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="shop.css">
     <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="shop.css">
     <script src="site.js"></script>
 </head>
 <body>
-     <!-- ============ HEADER (same on every page) ============ -->
-    <header>
-        <div class="main">
-            <a href="index.html" class="mobile-brand">INSIGHT <span>FORGE</span></a>
-            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-                <i class="fa fa-bars"></i>
-            </button>
 
-            <nav>
-                <ul class="menu">
-                    <li class="active"><a href="index.html" aria-current="page"><i class="fa fa-home"></i> Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="team.html">Team</a></li>
-                    <li><a href="shop.html#spares">Laptop spares</a></li>
-                    <li class="has-sub">
-                        <a href="#"><i class="fa fa-caret-down"></i> More contents</a>
-                        <div class="sub-menu">
-                            <ul>
-                                <li><a href="#faq">FAQ</a></li>
-                                <li><a href="#contact">Contact</a></li>
-                            </ul>
-                        </div>
-                    </li>
-                      <!-- Cart lives inside the shared menu -->
-                    <li>
-                        <a href="#" id="cart-icon" aria-label="Open cart">
-                            <i class="ri-shopping-bag-line"></i>
-                            <span class="cart-item-count"></span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <!-- Shared header: Shop is highlighted automatically, and the cart icon is added -->
+    <script>siteHeader({cart:true});</script>
 
     <div class="cart">
         <h2 class="cart-title">Your Cart</h2>
@@ -57,155 +25,104 @@
             <div class="total-title">Total</div>
             <div class="total-price">0.00 sh</div>
         </div>
-        <button class="btn-buy">Buy Now</button>
+        <button class="btn-buy">Order on WhatsApp</button>
         <i class="ri-close-line" id="cart-close"></i>
     </div>
 
-    <main>
-        <section class="shop">
-            <h1 class="section-title">Laptops and spare parts </h1>
+    <main id="main">
+        <section class="shop" id="spares">
+            <h1 class="section-title">Laptops and spare parts</h1>
+            <p class="shop-intro">Add items to your cart, then send your order on WhatsApp. Pay after delivery, once you confirm the item is as described.</p>
+
             <div class="product-content">
-            <div class="product-box">
-                <div class="img-box">
-                    <img src="images/Laptop.jpg" alt="Laptop">
+                <div class="product-box">
+                    <div class="img-box">
+                        <img src="images/Laptop.jpg" alt="Laptop" loading="lazy">
+                    </div>
+                    <h2 class="product-title">Laptop</h2>
+                    <div class="price-and-cart">
+                        <span class="price">2900.99 sh</span>
+                        <i class="ri-shopping-bag-line add-cart" role="button" aria-label="Add Laptop to cart"></i>
+                    </div>
                 </div>
-                <h2 class="product-title">Laptop</h2>
-                <div class="price-and-cart">
-                    <span class="price">2900.99 sh</span>
-                    <i class="ri-shopping-bag-line add-cart"></i>
+                <div class="product-box">
+                    <div class="img-box">
+                        <img src="images/—Pngtree—laptop ram_18122500.png" alt="4GB RAM" loading="lazy">
+                    </div>
+                    <h2 class="product-title">4GB RAM</h2>
+                    <div class="price-and-cart">
+                        <span class="price">2500 sh</span>
+                        <i class="ri-shopping-bag-line add-cart" role="button" aria-label="Add 4GB RAM to cart"></i>
+                    </div>
                 </div>
-            </div>
-            <div class="product-box">
-                <div class="img-box">
-                    <img src="images/—Pngtree—laptop ram_18122500.png" alt="8GB RAM">
+                <div class="product-box">
+                    <div class="img-box">
+                        <img src="images/—Pngtree—nvme ssd_20485576.png" alt="NVMe SSD" loading="lazy">
+                    </div>
+                    <h2 class="product-title">NVMe SSD</h2>
+                    <div class="price-and-cart">
+                        <span class="price">3500 sh</span>
+                        <i class="ri-shopping-bag-line add-cart" role="button" aria-label="Add NVMe SSD to cart"></i>
+                    </div>
                 </div>
-                <h2 class="product-title">4GB RAM</h2>
-                <div class="price-and-cart">
-                    <span class="price">2500 sh</span>
-                    <i class="ri-shopping-bag-line add-cart"></i>
+                <div class="product-box">
+                    <div class="img-box">
+                        <img src="images/MacBook.jpg" alt="MacBook" loading="lazy">
+                    </div>
+                    <h2 class="product-title">MacBook</h2>
+                    <div class="price-and-cart">
+                        <span class="price">40,000 sh</span>
+                        <i class="ri-shopping-bag-line add-cart" role="button" aria-label="Add MacBook to cart"></i>
+                    </div>
                 </div>
-            </div>
-            <div class="product-box">
-                <div class="img-box">
-                    <img src="images/—Pngtree—nvme ssd_20485576.png" alt="NVMe SSD">
+                <div class="product-box">
+                    <div class="img-box">
+                        <img src="images/Ethernet.jpg" alt="Ethernet Cable" loading="lazy">
+                    </div>
+                    <h2 class="product-title">Ethernet Cable</h2>
+                    <div class="price-and-cart">
+                        <span class="price">50 sh</span>
+                        <i class="ri-shopping-bag-line add-cart" role="button" aria-label="Add Ethernet Cable to cart"></i>
+                    </div>
                 </div>
-                <h2 class="product-title">NVMe SSD</h2>
-                <div class="price-and-cart">
-                    <span class="price">3500 sh</span>
-                    <i class="ri-shopping-bag-line add-cart"></i>
+                <!-- EDIT: the next three cards still use sample names, prices and pictures.
+                     Replace them with real products, or delete them. -->
+                <div class="product-box">
+                    <div class="img-box">
+                        <img src="images/diagnosis 4.jpg" alt="Casual Black polo" loading="lazy">
+                    </div>
+                    <h2 class="product-title">Casual Black polo</h2>
+                    <div class="price-and-cart">
+                        <span class="price">29.99 sh</span>
+                        <i class="ri-shopping-bag-line add-cart" role="button" aria-label="Add to cart"></i>
+                    </div>
                 </div>
-            </div>
-            <div class="product-box">
-                <div class="img-box">
-                    <img src="images/MacBook.jpg" alt="MacBook">
+                <div class="product-box">
+                    <div class="img-box">
+                        <img src="images/diagnosis 3.jpg" alt="Beautiful scenery" loading="lazy">
+                    </div>
+                    <h2 class="product-title">Beautiful scenery</h2>
+                    <div class="price-and-cart">
+                        <span class="price">29.99 sh</span>
+                        <i class="ri-shopping-bag-line add-cart" role="button" aria-label="Add to cart"></i>
+                    </div>
                 </div>
-                <h2 class="product-title">MacBook</h2>
-                <div class="price-and-cart">
-                    <span class="price">40,000 sh</span>
-                    <i class="ri-shopping-bag-line add-cart"></i>
+                <div class="product-box">
+                    <div class="img-box">
+                        <img src="images/bios programing.jpg" alt="Casual Black polo" loading="lazy">
+                    </div>
+                    <h2 class="product-title">Casual Black polo 2</h2>
+                    <div class="price-and-cart">
+                        <span class="price">29.99 sh</span>
+                        <i class="ri-shopping-bag-line add-cart" role="button" aria-label="Add to cart"></i>
+                    </div>
                 </div>
-            </div>
-            <div class="product-box">
-                <div class="img-box">
-                    <img src="images/Ethernet.jpg" alt="Ethernet Cable">
-                </div>
-                <h2 class="product-title">Ethernet Cable</h2>
-                <div class="price-and-cart">
-                    <span class="price"> 50 sh</span>
-                    <i class="ri-shopping-bag-line add-cart"></i>
-                </div>
-            </div>
-            <div class="product-box">
-                <div class="img-box">
-                    <img src="images/diagnosis 4.jpg" alt="Casual Black polo">
-                </div>
-                <h2 class="product-title">Casual Black polo</h2>
-                <div class="price-and-cart">
-                    <span class="price">29.99 sh</span>
-                    <i class="ri-shopping-bag-line add-cart"></i>
-                </div>
-            </div>
-            <div class="product-box">
-                <div class="img-box">
-                    <img src="images/diagnosis 3.jpg" alt="Beatiful scenary">
-                </div>
-                <h2 class="product-title">Beatiful scenary</h2>
-                <div class="price-and-cart">
-                    <span class="price">29.99 sh</span>
-                    <i class="ri-shopping-bag-line add-cart"></i>
-                </div>
-            </div>
-            <div class="product-box">
-                <div class="img-box">
-                    <img src="images/bios programing.jpg" alt="Casual Black polo">
-                </div>
-                <h2 class="product-title">Casual Black polo</h2>
-                <div class="price-and-cart">
-                    <span class="price"> 29.99 sh</span>
-                    <i class="ri-shopping-bag-line add-cart"></i>
-                </div>
-            </div>
             </div>
         </section>
     </main>
 
-   <!-- ============ FOOTER (copy this block to every page) ============ -->
-    <footer class="site-footer">
-        <div class="footer-grid">
-
-            <div class="footer-brand">
-                <a href="index.html" class="brand">INSIGHT <span>FORGE</span></a>
-                <p>Laptop repair, spare parts and tech training. We fix the hard problems and teach you to handle the easy ones.</p>
-            </div>
-
-            <div>
-                <h4>Navigation</h4>
-                <ul>
-                    <li><a href="index.html#about">About</a></li>
-                    <li><a href="index.html#services">Services</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="services.html">Team</a></li>
-                    <li><a href="shop.html#spares">Laptop spares</a></li>
-                    <li><a href="index.html#faq">FAQ</a></li>
-                    <li><a href="index.html#contact">Contact</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4>Legal</h4>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms &amp; Conditions</a></li>
-                    <li><a href="#">Disclaimer</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4>Connect</h4>
-                <div class="social">
-                    <a href="https://wa.me/254791567667" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                    <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="tel:+254791567667" aria-label="Call us"><i class="fa fa-phone"></i></a>
-                    <a href="mailto:info@yourdomain.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-                </div>
-                <ul class="contact-list">
-                    <li><i class="fa fa-phone"></i> <a href="tel:+254791567667">+254 791 567 667</a></li>
-                    <li><i class="fa-regular fa-envelope"></i> <a href="mailto:info@yourdomain.com">info@yourdomain.com</a></li>
-                    <li><i class="fa fa-clock"></i> [8:00 AM - 6:00 PM]</li>
-                    <li><i class="fa fa-location-dot"></i>[Kajiado, Ongata Rongai Next to Maasai Lodge]</li>
-                </ul>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            <div class="inner">
-                <p>&copy; <span id="year">2026</span> Insight Forge. All rights reserved.</p>
-                <a href="#">Back to top <i class="fa fa-arrow-up"></i></a>
-                <p class="legal-note">Insight Forge is an independent repair provider. Apple, Mac, iPhone and iPad are trademarks of Apple Inc.</p>
-            </div>
-        </div>
-    </footer>
+    <!-- Shared footer: edit your phone, address and hours once in site.js -->
+    <script>siteFooter();</script>
 
     <script src="shop.js"></script>
 </body>

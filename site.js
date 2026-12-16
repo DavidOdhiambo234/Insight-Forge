@@ -10,21 +10,21 @@
 
 /* ---------- 1. YOUR DETAILS: edit these ---------- */
 window.SITE = {
-    phone: "+254 791567667",          // shown on the page
+    phone: "+254 791 567 667",          // shown on the page
     phoneLink: "+254791567667",         // for tap-to-call (no spaces)
     whatsapp: "254791567667",           // digits only, with country code, no +
     email: "info@yourdomain.com",
-    hours: "[8:00am-8:00pm]",
-    address: "[Kajiado, Ongata Rongai next to Maasai logde]",
+    hours: "8:00 AM - 6:00 PM",
+    address: "Kajiado, Ongata Rongai, next to Maasai Lodge",
     facebook: "https://www.facebook.com/",
 
     // Training classes (shown on the About and Enrol pages)
-    onlineDays: "[Monday-Friday]",
-    onlineTime: "[4:00 am-7:00am]",
-    onlineFee: "[ksh 5000]",
-    physicalDays: "[Monday-Friday]",
-    physicalTime: "[8:00 am-12:00 pm]",
-    physicalFee: "[ksh 25000]"
+    onlineDays: "[Add class days]",
+    onlineTime: "[Add class time]",
+    onlineFee: "[Add online fee]",
+    physicalDays: "[Add class days]",
+    physicalTime: "[Add class time]",
+    physicalFee: "[Add physical fee]"
 };
 
 // Tell CSS that JavaScript is running (reveal animations depend on this)
@@ -84,6 +84,7 @@ document.documentElement.classList.add("js");
             '<li class="has-sub"><a href="#"><i class="fa fa-caret-down"></i> More contents</a>' +
             '<div class="sub-menu"><ul>' +
             '<li><a href="enroll.html">Enrol in a course</a></li>' +
+            '<li><a href="sell.html">Sell your device</a></li>' +
             '<li><a href="index.html#faq">FAQ</a></li>' +
             '<li><a href="index.html#contact">Contact</a></li>' +
             '</ul></div></li>' +
@@ -107,6 +108,7 @@ document.documentElement.classList.add("js");
             '<li><a href="team.html">Team</a></li>' +
             '<li><a href="shop.html#spares">Laptop spares</a></li>' +
             '<li><a href="enroll.html">Enrol in a course</a></li>' +
+            '<li><a href="sell.html">Sell your device</a></li>' +
             '<li><a href="index.html#faq">FAQ</a></li>' +
             '<li><a href="index.html#contact">Contact</a></li></ul></div>' +
 
