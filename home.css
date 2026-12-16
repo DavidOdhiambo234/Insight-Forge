@@ -551,3 +551,56 @@ main section.block.book-band{
 .card-link:hover{
     text-decoration: underline;
 }
+/* ---------- Floating contact button (home page) ---------- */
+.float-contact{
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    background: var(--accent);
+    border-radius: 50px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.float-contact i{
+    font-size: 22px;
+    line-height: 1;
+}
+.float-contact:hover{
+    background: var(--accent-dark);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+.float-contact:focus-visible{
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Keep it clear of the footer bottom bar on small screens */
+@media screen and (max-width: 800px){
+    .float-contact{
+        right: 14px;
+        bottom: 14px;
+        padding: 10px 14px;
+        font-size: 15px;
+    }
+}
+
+/* Hide the text label on very small screens, icon only */
+@media screen and (max-width: 480px){
+    .float-contact span{
+        display: none;
+    }
+    .float-contact{
+        padding: 14px;
+        border-radius: 50%;
+    }
+}

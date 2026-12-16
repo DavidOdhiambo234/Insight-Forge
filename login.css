@@ -17,12 +17,29 @@ main.login-page{
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 170px 20px;           /* room for the ring, which is bigger than its box */
+    padding: 40px 20px;            /* room for the card, reduced from 170px */
     overflow: hidden;              /* also hides panels waiting off to the side */
     background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
                       var(--banner-img);
     background-size: cover;
     background-position: center;
+}
+
+/* ---------- External rectangular container ---------- */
+.login-card{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 160px 40px;           /* space for the circular ring inside */
+    background: rgba(0, 0, 0, 0.45); /* dark glass panel */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;           /* rectangular with soft corners */
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);   /* frosted glass effect */
+    -webkit-backdrop-filter: blur(10px);
+    max-width: 500px;
+    width: 100%;
 }
 
 /* ---------- The ring ---------- */
@@ -207,10 +224,14 @@ main.login-page{
 
 /* Phones: smaller ring and tighter form, text stays readable */
 @media (max-width: 600px){
+    .login-card{
+        padding: 110px 15px;
+        border-radius: 14px;
+    }
     .container{ --ring-scale: 1.6; }
     .panel form{ padding: 0 30px; }
     .panel.compact form{ padding: 0 36px; }
-    main.login-page{ padding: 120px 0; }
+    main.login-page{ padding: 24px 12px; }
 }
 
 /* Respect people who turn animations off */

@@ -289,7 +289,9 @@ footer.site-footer{
 /* "Login / Sign up" button in the menu */
 .menu li.nav-cta a{
     border: 1px solid #fff;
-    border-radius: 6px;
+    border-radius: 8px;
+    background-color: #e35f26;
+
 }
 @media screen and (min-width: 801px){
     .menu li.nav-cta{
