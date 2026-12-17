@@ -1,62 +1,96 @@
-/* Sell-a-device page: checks the form and sends the details by WhatsApp or email.
-   Photos, proof of ownership and ID are sent afterwards in the same chat. */
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("sale-form");
     if (!form) return;
-    const status = document.getElementById("sale-status");
 
-    const show = (text, bad) => { status.textContent = text; status.className = "form-status show" + (bad ? " bad" : ""); };
-    const phoneOk = (v) => /^(\+?254|0)[71]\d{8}$/.test(String(v).replace(/[\s-]/g, ""));
+    const status = document.getElementById("sale-status");
 
     function buildMessage() {
         const d = new FormData(form);
+        const accessories = d.getAll("acc").join(", ") || "None";
         return [
-            "Hello Insight Forge, I would like to sell a device.",
+            "Hello Insight Forge, I would like to sell my device.",
             "",
+            "--- About me ---",
             "Name: " + d.get("name"),
             "Phone: " + d.get("phone"),
             "Email: " + d.get("email"),
             "",
-            "Device: " + d.get("deviceType") + " - " + d.get("model"),
-            "IMEI / serial: " + d.get("serial"),
+            "--- About the device ---",
+            "Device type: " + d.get("deviceType"),
+            "Brand and model: " + d.get("model"),
+            "IMEI / Serial: " + d.get("serial"),
             "Year bought: " + d.get("yearBought"),
             "Condition: " + d.get("condition"),
-            "Faults: " + d.get("faultDescription"),
+            "Faults / description: " + d.get("faultDescription"),
             "Lock status: " + d.get("lockStatus"),
-            "Comes with: " + (d.getAll("acc").join(", ") || "nothing extra"),
-            "Asking price: " + (d.get("askingPrice") || "-"),
+            "Accessories: " + accessories,
+            "Asking price: " + (d.get("askingPrice") || "Not specified"),
             "Handover: " + d.get("handover"),
             "",
+            "--- Proof & payout ---",
             "Proof of ownership: " + d.get("proofType"),
-            "M-Pesa number for payment: " + d.get("payoutPhone"),
-            "",
-            "I confirm I am the lawful owner. I will send photos of the device, my proof of ownership and my ID in this chat."
+            "M-Pesa number: " + d.get("payoutPhone")
         ].join("\n");
     }
 
-    function valid() {
-        if (!form.checkValidity()) { form.reportValidity(); return false; }
-        if (!phoneOk(form.elements["phone"].value) || !phoneOk(form.elements["payoutPhone"].value)) {
-            show("Please enter valid phone numbers, for example 0712 345 678.", true);
-            return false;
-        }
-        return true;
+    function saveToDb() {
+        const d = new FormData(form);
+        const payload = {
+            name:             d.get("name"),
+            phone:            d.get("phone"),
+            email:            d.get("email"),
+            deviceType:       d.get("deviceType"),
+            model:            d.get("model"),
+            serial:           d.get("serial"),
+            yearBought:       d.get("yearBought"),
+            condition:        d.get("condition"),
+            faultDescription: d.get("faultDescription"),
+            lockStatus:       d.get("lockStatus"),
+            accessories:      d.getAll("acc").join(", "),
+            askingPrice:      d.get("askingPrice") || "",
+            handover:         d.get("handover"),
+            proofType:        d.get("proofType"),
+            payoutPhone:      d.get("payoutPhone")
+        };
+
+        return fetch("api/sell.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        }).catch(() => {});
+    }
+
+    function show(text) {
+        status.textContent = text;
+        status.classList.add("show");
     }
 
     // Send on WhatsApp
     form.addEventListener("submit", (e) => {
         e.preventDefault();
-        if (!valid()) return;
-        window.open("https://wa.me/" + window.SITE.whatsapp + "?text=" + encodeURIComponent(buildMessage()), "_blank", "noopener");
-        show("WhatsApp has opened with your request. Press Send, then send your device photos, proof of ownership and ID in the same chat.");
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+
+        saveToDb();
+
+        const number = (window.SITE && window.SITE.whatsapp) || "254791567667";
+        const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(buildMessage());
+        window.open(url, "_blank", "noopener");
+        show("WhatsApp has opened with your sell request. Press Send there to complete it.");
     });
 
     // Send by email
-    document.getElementById("sale-email").addEventListener("click", () => {
-        if (!valid()) return;
-        location.href = "mailto:" + window.SITE.email +
-            "?subject=" + encodeURIComponent("Device sale request: " + form.elements["model"].value) +
-            "&body=" + encodeURIComponent(buildMessage());
-        show("Your email app has opened. Press Send, and attach your device photos, proof of ownership and ID to the email.");
-    });
+    const emailBtn = document.getElementById("sale-email");
+    if (emailBtn) {
+        emailBtn.addEventListener("click", () => {
+            if (!form.checkValidity()) { form.reportValidity(); return; }
+
+            saveToDb();
+
+            const subject = "Sell request: " + form.elements["deviceType"].value + " " + form.elements["model"].value;
+            location.href = "mailto:" + window.SITE.email +
+                "?subject=" + encodeURIComponent(subject) +
+                "&body=" + encodeURIComponent(buildMessage());
+            show("Your email app has opened with your sell request. Press Send there to complete it.");
+        });
+    }
 });

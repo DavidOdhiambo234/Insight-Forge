@@ -1,3 +1,6 @@
+<?php
+declare(strict_types=1);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -129,7 +132,7 @@
                         <button type="button" class="btn-outline" id="sale-email">Send by email <i class="fa-regular fa-envelope"></i></button>
                     </div>
                     <p class="form-status" id="sale-status" role="status" aria-live="polite"></p>
-                    <p class="hint-text">Nothing is saved on this website. Your details are sent when you press Send in WhatsApp or in your email app.</p>
+                    <p class="hint-text">Your request is saved on our system and also sent via WhatsApp or email.</p>
                 </form>
             </div>
         </section>

@@ -1,5 +1,4 @@
-/* Enrolment page: choose a course, check the form and send the application
-   by WhatsApp or email (no server needed). */
+/* Enrolment page: choose a course, check the form, save to DB and send via WhatsApp or email */
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("enroll-form");
     if (!form) return;
@@ -41,6 +40,28 @@ document.addEventListener("DOMContentLoaded", () => {
         ].join("\n");
     }
 
+    function saveToDb() {
+        const d = new FormData(form);
+        const payload = {
+            name:   d.get("name"),
+            email:  d.get("email"),
+            phone:  d.get("phone"),
+            town:   d.get("town"),
+            course: d.get("course"),
+            mode:   d.get("mode"),
+            start:  d.get("start") || "",
+            level:  d.get("level"),
+            device: d.get("device"),
+            why:    d.get("why") || "",
+            hear:   d.get("hear") || ""
+        };
+        return fetch("api/enroll.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        }).catch(() => {});
+    }
+
     function show(text) {
         status.textContent = text;
         status.classList.add("show");
@@ -50,6 +71,9 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         if (!form.checkValidity()) { form.reportValidity(); return; }
+
+        saveToDb();
+
         const url = "https://wa.me/" + window.SITE.whatsapp + "?text=" + encodeURIComponent(buildMessage());
         window.open(url, "_blank", "noopener");
         show("WhatsApp has opened with your application. Press Send there to complete it.");
@@ -58,6 +82,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // Send by email
     document.getElementById("enroll-email").addEventListener("click", () => {
         if (!form.checkValidity()) { form.reportValidity(); return; }
+
+        saveToDb();
+
         const subject = "Course application: " + form.elements["course"].value;
         location.href = "mailto:" + window.SITE.email +
             "?subject=" + encodeURIComponent(subject) +

@@ -1,3 +1,23 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/src/Core/Database.php';
+require_once __DIR__ . '/src/Core/Helpers.php';
+require_once __DIR__ . '/src/Repositories/CoursesRepository.php';
+
+use App\Repositories\CoursesRepository;
+
+$coursesRepo = new CoursesRepository();
+$courses     = $coursesRepo->courses();
+$rates       = $coursesRepo->courseRates();
+
+$onlineRate   = null;
+$physicalRate = null;
+foreach ($rates as $r) {
+    if ($r['mode'] === 'online')   $onlineRate   = $r;
+    if ($r['mode'] === 'physical') $physicalRate = $r;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,10 +37,6 @@
 
     <script>siteHeader();</script>
 
-    <!-- EDIT: the four course names and descriptions below are suggestions.
-         Change them to the courses you really offer, and keep the same
-         names in the <select> in the form and in the data-course buttons. -->
-
     <main id="main">
 
         <!-- ============ PAGE BANNER ============ -->
@@ -29,7 +45,7 @@
             <p>Learn to diagnose and repair real devices with trainers who do it every day. Choose online or physical classes.</p>
             <div class="hero-actions">
                 <a href="#apply" class="btn primary">APPLY NOW</a>
-                <a href="about.html#fees" class="btn">CLASS TIMES &amp; FEES</a>
+                <a href="about.php#fees" class="btn">CLASS TIMES &amp; FEES</a>
             </div>
         </section>
 
@@ -41,30 +57,14 @@
                     <p>Pick the course that matches your goal, then apply below.</p>
                 </div>
                 <div class="grid">
-                    <article class="card-box course-card">
-                        <span class="icon-circle"><i class="fa fa-computer"></i></span>
-                        <h3>Computer Hardware Basics</h3>
-                        <p>Know every component, open and assemble a computer safely, and run simple troubleshooting. Ideal for beginners.</p>
-                        <a href="#apply" class="btn-outline" data-course="Computer Hardware Basics">Apply for this course</a>
-                    </article>
-                    <article class="card-box course-card">
-                        <span class="icon-circle"><i class="fa fa-laptop"></i></span>
-                        <h3>Laptop Repair &amp; Diagnostics</h3>
-                        <p>Find faults step by step, then replace screens, keyboards, batteries, RAM and storage on real laptops.</p>
-                        <a href="#apply" class="btn-outline" data-course="Laptop Repair & Diagnostics">Apply for this course</a>
-                    </article>
-                    <article class="card-box course-card">
-                        <span class="icon-circle"><i class="fa-brands fa-apple"></i></span>
-                        <h3>Apple Device Repair (Mac &amp; iOS)</h3>
-                        <p>Learn the layout, common faults and safe repair methods for MacBooks, iPhones and iPads.</p>
-                        <a href="#apply" class="btn-outline" data-course="Apple Device Repair (Mac & iOS)">Apply for this course</a>
-                    </article>
-                    <article class="card-box course-card">
-                        <span class="icon-circle"><i class="fa fa-microchip"></i></span>
-                        <h3>BIOS &amp; Motherboard Basics</h3>
-                        <p>Understand BIOS settings and recovery, read a motherboard and take your first steps in board-level repair.</p>
-                        <a href="#apply" class="btn-outline" data-course="BIOS & Motherboard Basics">Apply for this course</a>
-                    </article>
+                    <?php foreach ($courses as $c): ?>
+                        <article class="card-box course-card">
+                            <span class="icon-circle"><i class="<?= e($c['icon']) ?>"></i></span>
+                            <h3><?= e($c['title']) ?></h3>
+                            <p><?= e($c['description']) ?></p>
+                            <a href="#apply" class="btn-outline" data-course="<?= e($c['title']) ?>">Apply for this course</a>
+                        </article>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </section>
@@ -106,10 +106,9 @@
                             <label for="e-course">Course</label>
                             <select id="e-course" name="course" required>
                                 <option value="">Choose a course</option>
-                                <option>Computer Hardware Basics</option>
-                                <option>Laptop Repair &amp; Diagnostics</option>
-                                <option>Apple Device Repair (Mac &amp; iOS)</option>
-                                <option>BIOS &amp; Motherboard Basics</option>
+                                <?php foreach ($courses as $c): ?>
+                                    <option><?= e($c['title']) ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
 
@@ -175,16 +174,31 @@
                             <button type="button" class="btn-outline" id="enroll-email">Send by email <i class="fa-regular fa-envelope"></i></button>
                         </div>
                         <p class="form-status" id="enroll-status" role="status"></p>
-                        <p class="hint-text">Your application is not saved on this website. It is sent when you press Send in WhatsApp or in your email app.</p>
+                        <p class="hint-text">Your application is sent on WhatsApp or email, and saved so we can follow up.</p>
                     </form>
 
                     <aside class="card-box aside-card">
                         <h3>Class times and fees</h3>
-                        <div class="row"><b>Online classes</b><span><span data-site="onlineDays">[Add class days]</span>, <span data-site="onlineTime">[Add class time]</span></span><br><span>Fee: <span data-site="onlineFee">[Add online fee]</span></span></div>
-                        <div class="row"><b>Physical classes</b><span><span data-site="physicalDays">[Add class days]</span>, <span data-site="physicalTime">[Add class time]</span></span><br><span>Fee: <span data-site="physicalFee">[Add physical fee]</span></span></div>
+
+                        <?php if ($onlineRate): ?>
+                            <div class="row">
+                                <b>Online classes</b>
+                                <span><?= e($onlineRate['days']) ?>, <?= e($onlineRate['time_slot']) ?></span><br>
+                                <span>Fee: <?= price((float)$onlineRate['fee']) ?></span>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if ($physicalRate): ?>
+                            <div class="row">
+                                <b>Physical classes</b>
+                                <span><?= e($physicalRate['days']) ?>, <?= e($physicalRate['time_slot']) ?></span><br>
+                                <span>Fee: <?= price((float)$physicalRate['fee']) ?></span>
+                            </div>
+                        <?php endif; ?>
+
                         <div class="row"><b>What happens next</b><span>We confirm your place, share the schedule and explain how to pay.</span></div>
                         <div class="row"><b>Questions?</b><span><a href="#" data-site-href="whatsapp">WhatsApp us</a> or call <a href="#" data-site-href="tel" data-site="phone">[phone]</a></span></div>
-                        <p class="hint-text" style="margin-top:12px;"><a href="about.html#training">How our training works</a></p>
+                        <p class="hint-text" style="margin-top:12px;"><a href="about.php#training">How our training works</a></p>
                     </aside>
 
                 </div>

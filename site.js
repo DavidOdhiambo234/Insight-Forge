@@ -10,21 +10,21 @@
 
 /* ---------- 1. YOUR DETAILS: edit these ---------- */
 window.SITE = {
-    phone: "+254 791 567 667",          // shown on the page
-    phoneLink: "+254791567667",         // for tap-to-call (no spaces)
-    whatsapp: "254791567667",           // digits only, with country code, no +
+    phone: "+254 791567667",          // shown on the page
+    phoneLink: "+254791567667",       // for tap-to-call (no spaces)
+    whatsapp: "254791567667",         // digits only, with country code, no +
     email: "info@yourdomain.com",
-    hours: "8:00 AM - 6:00 PM",
-    address: "Kajiado, Ongata Rongai, next to Maasai Lodge",
+    hours: "[8:00am-8:00pm]",
+    address: "[Kajiado, Ongata Rongai next to Maasai lodge]",
     facebook: "https://www.facebook.com/",
 
     // Training classes (shown on the About and Enrol pages)
-    onlineDays: "[Add class days]",
-    onlineTime: "[Add class time]",
-    onlineFee: "[Add online fee]",
-    physicalDays: "[Add class days]",
-    physicalTime: "[Add class time]",
-    physicalFee: "[Add physical fee]"
+    onlineDays: "[Monday-Friday]",
+    onlineTime: "[4:00 am-7:00am]",
+    onlineFee: "[ksh 5000]",
+    physicalDays: "[Monday-Friday]",
+    physicalTime: "[8:00 am-12:00 pm]",
+    physicalFee: "[ksh 25000]"
 };
 
 // Tell CSS that JavaScript is running (reveal animations depend on this)
@@ -36,7 +36,7 @@ document.documentElement.classList.add("js");
 
     // Which page are we on? ("index", "about", "shop" ...)
     function currentPage() {
-        const file = location.pathname.split("/").pop().replace(/\.html$/, "");
+        const file = location.pathname.split("/").pop().replace(/\.(html|php)$/, "");
         return file || "index";
     }
 
@@ -48,11 +48,11 @@ document.documentElement.classList.add("js");
     }
 
     const NAV = [
-        ["index.html", "Home", "fa fa-home"],
-        ["about.html", "About"],
-        ["services.html", "Services"],
-        ["shop.html", "Shop"],
-        ["team.html", "Team"]
+        ["index.php", "Home", "fa fa-home"],
+        ["about.php", "About"],
+        ["services.php", "Services"],
+        ["shop.php", "Shop"],
+        ["team.php", "Team"]
     ];
 
     window.siteHeader = function (opts) {
@@ -61,7 +61,7 @@ document.documentElement.classList.add("js");
 
         const link = (item) => {
             const href = item[0], label = item[1], icon = item[2];
-            const active = href.replace(/\.html$/, "") === page;
+            const active = href.replace(/\.(html|php)$/, "") === page;
             return '<li' + (active ? ' class="active"' : '') + '>' +
                 '<a href="' + href + '"' + (active ? ' aria-current="page"' : '') + '>' +
                 (icon ? '<i class="' + icon + '"></i> ' : '') + label + '</a></li>';
@@ -76,20 +76,20 @@ document.documentElement.classList.add("js");
         insertHere(
             '<a class="skip-link" href="#main">Skip to content</a>' +
             '<header><div class="main">' +
-            '<a href="index.html" class="mobile-brand">INSIGHT <span>FORGE</span></a>' +
+            '<a href="index.php" class="mobile-brand">INSIGHT <span>FORGE</span></a>' +
             '<button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><i class="fa fa-bars"></i></button>' +
             '<nav><ul class="menu">' +
             items +
-            '<li><a href="shop.html#spares">Laptop spares</a></li>' +
+            '<li><a href="shop.php#spares">Laptop spares</a></li>' +
             '<li class="has-sub"><a href="#"><i class="fa fa-caret-down"></i> More contents</a>' +
             '<div class="sub-menu"><ul>' +
-            '<li><a href="enroll.html">Enrol in a course</a></li>' +
-            '<li><a href="sell.html">Sell your device</a></li>' +
-            '<li><a href="index.html#faq">FAQ</a></li>' +
-            '<li><a href="index.html#contact">Contact</a></li>' +
+            '<li><a href="enroll.php">Enrol in a course</a></li>' +
+            '<li><a href="sell.php">Sell your device</a></li>' +
+            '<li><a href="index.php#faq">FAQ</a></li>' +
+            '<li><a href="index.php#contact">Contact</a></li>' +
             '</ul></div></li>' +
             cart +
-            '<li class="nav-cta"><a href="login.html">Login / Sign up</a></li>' +
+            '<li class="nav-cta"><a href="login.php">Login / Sign up</a></li>' +
             '</ul></nav></div></header>'
         );
     };
@@ -98,19 +98,18 @@ document.documentElement.classList.add("js");
         insertHere(
             '<footer class="site-footer"><div class="footer-grid">' +
 
-            '<div class="footer-brand"><a href="index.html" class="brand">INSIGHT <span>FORGE</span></a>' +
+            '<div class="footer-brand"><a href="index.php" class="brand">INSIGHT <span>FORGE</span></a>' +
             '<p>Laptop repair, spare parts and tech training. We fix the hard problems and teach you to handle the easy ones.</p></div>' +
 
             '<div><h4>Navigation</h4><ul>' +
-            '<li><a href="about.html">About</a></li>' +
-            '<li><a href="services.html">Services</a></li>' +
-            '<li><a href="shop.html">Shop</a></li>' +
-            '<li><a href="team.html">Team</a></li>' +
-            '<li><a href="shop.html#spares">Laptop spares</a></li>' +
-            '<li><a href="enroll.html">Enrol in a course</a></li>' +
-            '<li><a href="sell.html">Sell your device</a></li>' +
-            '<li><a href="index.html#faq">FAQ</a></li>' +
-            '<li><a href="index.html#contact">Contact</a></li></ul></div>' +
+            '<li><a href="about.php">About</a></li>' +
+            '<li><a href="services.php">Services</a></li>' +
+            '<li><a href="shop.php">Shop</a></li>' +
+            '<li><a href="team.php">Team</a></li>' +
+            '<li><a href="shop.php#spares">Laptop spares</a></li>' +
+            '<li><a href="enroll.php">Enrol in a course</a></li>' +
+            '<li><a href="index.php#faq">FAQ</a></li>' +
+            '<li><a href="index.php#contact">Contact</a></li></ul></div>' +
 
             '<div><h4>Legal</h4><ul>' +
             '<li><a href="#">Privacy Policy</a></li>' +
@@ -217,7 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
         items.forEach((el) => el.classList.add("in-view"));
     }
 
-    /* ----- Booking form: opens WhatsApp with the details filled in ----- */
+    /* ----- Booking form: saves to DB and opens WhatsApp ----- */
     const bookingForm = document.getElementById("booking-form");
     if (bookingForm) {
         bookingForm.addEventListener("submit", (e) => {
@@ -225,6 +224,20 @@ document.addEventListener("DOMContentLoaded", () => {
             const set = bookingForm.dataset.whatsapp;
             const number = (!set || set === "auto") ? window.SITE.whatsapp : set;
             const data = new FormData(bookingForm);
+
+            // 1. Save booking to database in the background
+            fetch("api/book.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name:    data.get("name"),
+                    phone:   data.get("phone"),
+                    service: data.get("service"),
+                    message: data.get("message")
+                })
+            }).catch(() => {});
+
+            // 2. Open WhatsApp
             const text =
                 "Hello Insight Forge, I would like to book a service.\n" +
                 "Name: " + data.get("name") + "\n" +
@@ -239,4 +252,5 @@ document.addEventListener("DOMContentLoaded", () => {
             bookingForm.reset();
         });
     }
+
 });

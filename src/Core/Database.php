@@ -4,6 +4,8 @@ namespace App\Core;
 
 use PDO;
 
+require_once __DIR__ . '/Env.php';
+
 /** One shared PDO connection. Always use prepared statements with it. */
 final class Database
 {
